@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Before your session</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f7f6,#0e1615);--paper:light-dark(#fff,#151f1d);--ink:light-dark(#13211e,#e6eeeb);--mute:light-dark(#5a6b66,#9cb0a9);--line:light-dark(#dbe4e1,#2a3734);--acc:light-dark(#0e6b5b,#5ac6b0);--accSoft:light-dark(#e2f1ec,#1b302b);--warm:light-dark(#b3431d,#f08b63);--warmSoft:light-dark(#fbeae3,#38231b)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h2{font-family:Newsreader,Georgia,serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0;font-size:clamp(28px,5vw,38px)}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+.topin{max-width:760px;margin:0 auto;padding:14px max(4vw,16px) 12px}
+.brand{font-family:Newsreader,Georgia,serif;font-size:20px;font-weight:600}
+.bar{height:8px;background:var(--accSoft);border-radius:99px;margin-top:12px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--acc);border-radius:99px;transition:width .35s ease}
+.meta{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--mute);margin-top:6px}
+.steps{display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding-bottom:2px;scrollbar-width:none}
+.steps button{flex:none;border:1px solid var(--line);background:none;border-radius:99px;padding:4px 10px;font-size:13px;color:var(--mute);min-height:32px}
+.steps button.done{border-color:var(--acc);color:var(--acc)}
+.steps button[aria-current=step]{background:var(--acc);border-color:var(--acc);color:var(--paper);font-weight:600}
+main{max-width:760px;margin:0 auto;padding:28px max(4vw,16px) 64px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,4vw,36px)}
+.kick{font-size:13px;color:var(--acc);font-weight:600;margin:0 0 6px}
+.lead{color:var(--mute);margin:10px 0 26px;max-width:62ch}
+.f{margin:0 0 24px}.q{display:block;font-weight:500;margin-bottom:8px}
+.hint{display:block;font-size:13px;color:var(--mute);margin:-4px 0 8px}
+input[type=text],input[type=date],textarea,select{width:100%;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);min-height:44px}
+textarea{min-height:92px;resize:vertical}
+input:focus,textarea:focus,select:focus{border-color:var(--acc);outline:none;box-shadow:0 0 0 3px var(--accSoft)}
+.seg{display:flex;gap:8px}
+.seg button,.scale button{border:1px solid var(--line);background:var(--bg);border-radius:10px;min-height:44px}
+.seg button{min-width:84px;padding:0 16px}
+.seg button[aria-pressed=true],.scale button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--paper);font-weight:600}
+.scale{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px}.scale button{padding:0;font-size:14px;min-height:40px}
+.ends{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute);margin-top:4px}
+.yn{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);margin:0}
+.yn .q{margin:0;font-weight:400}
+.grid{display:grid;gap:10px}
+.gr{display:grid;grid-template-columns:8.5em minmax(0,1fr) 9em 5.2em;gap:8px;align-items:center}
+.gr.e3{grid-template-columns:7em 5.2em minmax(0,1fr)}
+.gh{font-size:12.5px;color:var(--mute);font-weight:500}.gl{font-size:14px;font-weight:500}
+.stem{display:flex;align-items:center;gap:10px}.stem span{flex:none;font-weight:500;min-width:8.5em}
+.care{background:var(--warmSoft);border-left:3px solid var(--warm);border-radius:8px;padding:12px 14px;font-size:14.5px;margin:10px 0 4px}
+.note{font-size:13.5px;color:var(--mute);margin-top:18px}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:28px;flex-wrap:wrap}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:0 20px;min-height:46px;font-weight:600}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--paper)}
+.btn:disabled{opacity:.45;cursor:default}
+.sum{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.sum b{font-weight:500}.sum small{color:var(--mute);font-size:13.5px}
+.link{border:0;background:none;color:var(--acc);font-weight:600;padding:8px 4px;min-height:40px}
+.banner{background:var(--accSoft);border-radius:10px;padding:12px 14px;font-size:14.5px;margin-bottom:18px}
+.banner.w{background:var(--warmSoft)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media(max-width:600px){.gr,.gr.e3{grid-template-columns:minmax(0,1fr) 5.2em}.gr .gl{grid-column:1/-1}.gr.e3 input{grid-column:1/-1}.gr:not(.e3) input[data-k$=e]{grid-column:1/-1}.gh{display:none}.stem{flex-direction:column;align-items:stretch;gap:6px}.yn{flex-direction:column;align-items:stretch}}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin">
+  <span class="brand">Before your session</span>
+  <div class="bar"><div class="fill" id="fill"></div></div>
+  <div class="meta"><span id="where">Section 1 of 10</span><span id="saved">Saved on this device</span></div>
+  <nav class="steps" id="steps" aria-label="Sections"></nav>
+</div></header>
+<main id="main"><div class="card"><p class="kick">Loading</p><h2>Getting your form ready</h2></div></main>
+<label class="hp" aria-hidden="true">Leave empty <input id="hp" tabindex="-1" autocomplete="off"></label>
+<script>
+{
+const ENDPOINT='__ENDPOINT__';
+const KEY='OD1TFoDfDsRiMXObbUU1sA';
+const S=[
+ {t:'About you',lead:'A few details so your practitioner knows who this is from. Everything you write saves as you go, so you can stop and come back.',f:[
+  {k:'name',ty:'text',q:'Your full name'},
+  {k:'contact',ty:'text',q:'Best phone or email to reach you'},
+  {k:'date',ty:'date',q:'Session date, if already booked'}]},
+ {t:'Health and safety',lead:'Answer yes or no. A yes does not rule you out; it means we talk it through before the session.',f:[
+  {k:'a1',ty:'yn',q:'Are you currently seeing a doctor, psychologist, psychiatrist or therapist for this issue?'},
+  {k:'a2',ty:'yn',q:'Are you taking prescribed medication for mood, anxiety, sleep or a mental health condition?'},
+  {k:'a3',ty:'yn',q:'Are you being treated for a serious physical illness right now?'},
+  {k:'a4',ty:'yn',q:'In the past 12 months, have you had thoughts of harming yourself or someone else?',care:1},
+  {k:'a5',ty:'yn',q:'Have you ever been diagnosed with psychosis, bipolar disorder or a dissociative condition?'},
+  {k:'a6',ty:'yn',q:'Is there a traumatic event from the last 6 months that still feels raw?'},
+  {k:'a7',ty:'yn',q:'Are you pregnant, or do you have epilepsy or a heart condition? (relevant if hypnosis is used)'}]},
+ {t:'What you want',lead:'Describe where you want to be, in your own words. First answers are usually the most useful.',f:[
+  {k:'b1',ty:'long',q:'In one or two sentences, what do you want instead of the problem?',h:'Say what you want, not what you want to stop.'},
+  {k:'b2',ty:'text',q:'Which area of life is this mainly about?',h:'Health, relationships, money, career, self-worth, a habit, or something else.'},
+  {k:'b3',ty:'long',q:'What does that area of life mean to you?'},
+  {k:'b4',ty:'long',q:'Why do you want to let go of this problem now? Why else?'},
+  {k:'b5',ty:'long',q:'When the problem is gone, what will you see, hear, feel and say to yourself?'},
+  {k:'b6',ty:'long',q:'What is the one thing you will be able to do that you cannot do today?'}]},
+ {t:'The problem today',lead:'How the problem shows up for you now.',f:[
+  {k:'c1',ty:'long',q:'Describe the problem as you experience it.'},
+  {k:'c2',ty:'long',q:'How do you know when it is happening? What is the first sign?'},
+  {k:'c3',ty:'long',q:'When does it happen most? When does it never happen?'},
+  {k:'c4',ty:'long',q:'How long have you had it? Was there ever a time you did not?'},
+  {k:'c5',ty:'long',q:'What have you already tried, and what happened?'},
+  {k:'c6',ty:'scale',q:'How intense is it right now?',lo:'None',hi:'Overwhelming'},
+  {k:'c7',ty:'scale',q:'How much does it affect your daily life?',lo:'Not at all',hi:'Completely'}]},
+ {t:'Life events',lead:'Note the events that stand out in your life, good or bad, especially any linked to this problem. A few words each is enough. Leave a row empty if nothing comes up.',f:[
+  {ty:'events',bands:['Family story, before birth','Age 0 to 7','Age 8 to 14','Age 15 to 21','Age 22 to 30','Age 31 to 40','Age 41 to 50','Age 51 and over','Last 12 months']},
+  {k:'d1',ty:'long',q:'What happened the first time you remember having this problem? Who was there?'}]},
+ {t:'Emotions',lead:'For this area of life, rate how much of each emotion you carry today, then note the earliest time you remember feeling it.',f:[
+  {ty:'emo',list:['Anger','Sadness','Fear','Hurt','Guilt','Shame','Anxiety','Other']}]},
+ {t:'Beliefs',lead:'Finish each sentence with the first thing that comes to mind. Don\'t edit yourself.',f:[
+  {k:'f1',ty:'stem',q:'I can\'t'},{k:'f2',ty:'stem',q:'I\'m not … enough:'},{k:'f3',ty:'stem',q:'People like me'},
+  {k:'f4',ty:'stem',q:'If I got what I want, then'},{k:'f5',ty:'stem',q:'I\'ll never'},{k:'f6',ty:'stem',q:'I have to … or else'},
+  {k:'f7',ty:'stem',q:'Money is'},{k:'f8',ty:'stem',q:'Love and relationships are'},{k:'f9',ty:'stem',q:'My body is'},
+  {k:'f10',ty:'stem',q:'I haven\'t solved this yet because'}]},
+ {t:'What the problem does for you',lead:'Problems often protect us from something. These questions help find what.',f:[
+  {k:'g1',ty:'long',q:'If this problem disappeared tomorrow, what would you lose or have to give up?'},
+  {k:'g2',ty:'long',q:'What does the problem protect you from, or let you avoid?'},
+  {k:'g3',ty:'long',q:'Who in your life would be uncomfortable if you changed?'},
+  {k:'g4',ty:'long',q:'What do you need to do that you don\'t want to do?'},
+  {k:'g5',ty:'long',q:'Is there anything about this problem you haven\'t told anyone?',h:'You can write "will discuss in session".'},
+  {k:'g6',ty:'long',q:'Who in your family had a similar problem, or the opposite?'}]},
+ {t:'Values and commitment',lead:'What matters most to you, and what you are ready to do.',f:[
+  {k:'h1',ty:'long',q:'List the 5 to 8 things most important to you in this area of life, most important first.'},
+  {k:'h2',ty:'long',q:'What are you willing to do, change or give up to make this problem disappear?'},
+  {k:'h3',ty:'long',q:'Is there anything you are not willing to do?'},
+  {k:'h4',ty:'yn',q:'Will you complete the tasks assigned before and after the session?'},
+  {k:'h5',ty:'long',q:'Anything else you want your practitioner to know before you meet?'}]},
+ {t:'Review and send',review:1}
+];
+
+const N=S.length,EMO=S[5].f[0].list,BANDS=S[4].f[0].bands;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const keysOf=sec=>(sec.f||[]).flatMap(f=>f.ty==='events'?BANDS.map((_,i)=>'ev'+i+'e'):f.ty==='emo'?EMO.map((_,i)=>'em'+i+'n'):[f.k]);
+const has=v=>v!==undefined&&v!==null&&String(v).trim()!=='';
+const LS='bts-public-v1';
+let A={},step=0,sentAt=null,sid=null,sending=false,msg='';
+try{const d=JSON.parse(localStorage.getItem(LS)||'null');if(d){A=d.A||{};step=Math.min(d.step||0,N-1);sentAt=d.sentAt||null;sid=d.sid||null}}catch(e){}
+if(!sid)sid=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify({A,step,sentAt,sid}));$('saved').textContent='Saved on this device'}catch(e){$('saved').textContent='Not saving: private browsing?'}};
+
+/* the column list the Sheet and the report use: key, section, label */
+function labels(){
+ const out=[];
+ S.slice(0,-1).forEach(s=>s.f.forEach(f=>{
+  if(f.ty==='events')BANDS.forEach((b,i)=>{out.push(['ev'+i+'e',s.t,b+': event'],['ev'+i+'m',s.t,b+': emotion'],['ev'+i+'n',s.t,b+': intensity 0-10'])});
+  else if(f.ty==='emo')EMO.forEach((e,i)=>{out.push(['em'+i+'n',s.t,e+': today 0-10'],['em'+i+'m',s.t,e+': earliest memory'])});
+  else out.push([f.k,s.t,f.ty==='stem'?f.q+' …':f.q]);
+ }));
+ return out;
+}
+
+function fieldHTML(f){
+ const v=A[f.k];
+ if(f.ty==='text')return `<div class="f"><label class="q" for="i_${f.k}">${f.q}</label>${f.h?`<span class="hint">${f.h}</span>`:''}<input type="text" id="i_${f.k}" data-k="${f.k}" value="${esc(v)}" autocomplete="off"></div>`;
+ if(f.ty==='date')return `<div class="f"><label class="q" for="i_${f.k}">${f.q}</label><input type="date" id="i_${f.k}" data-k="${f.k}" value="${esc(v)}"></div>`;
+ if(f.ty==='long')return `<div class="f"><label class="q" for="i_${f.k}">${f.q}</label>${f.h?`<span class="hint">${f.h}</span>`:''}<textarea id="i_${f.k}" data-k="${f.k}">${esc(v)}</textarea></div>`;
+ if(f.ty==='stem')return `<div class="f stem"><span id="l_${f.k}">${f.q}</span><input type="text" data-k="${f.k}" aria-labelledby="l_${f.k}" value="${esc(v)}" autocomplete="off"></div>`;
+ if(f.ty==='yn')return `<div class="yn"><span class="q" id="l_${f.k}">${f.q}</span><div class="seg" role="group" aria-labelledby="l_${f.k}">${['Yes','No'].map(o=>`<button type="button" data-k="${f.k}" data-v="${o}" aria-pressed="${v===o}">${o}</button>`).join('')}</div></div>`+(f.care&&v==='Yes'?`<div class="care">If you are thinking about harming yourself right now, please call or text <b>988</b> (Suicide and Crisis Lifeline, US) or your local emergency number. You can still finish this form, and your practitioner will talk with you before the session.</div>`:'');
+ if(f.ty==='scale')return `<div class="f"><span class="q" id="l_${f.k}">${f.q}</span><div class="scale" role="group" aria-labelledby="l_${f.k}">${[...Array(11).keys()].map(n=>`<button type="button" data-k="${f.k}" data-v="${n}" aria-pressed="${String(v)===String(n)}">${n}</button>`).join('')}</div><div class="ends"><span>0 ${f.lo}</span><span>10 ${f.hi}</span></div></div>`;
+ const opt=k=>`<select data-k="${k}" aria-label="Intensity 0 to 10"><option value="">–</option>${[...Array(11).keys()].map(n=>`<option${String(A[k])===String(n)?' selected':''}>${n}</option>`).join('')}</select>`;
+ if(f.ty==='events')return `<div class="f grid"><div class="gr"><span class="gh">When</span><span class="gh">Event</span><span class="gh">Main emotion</span><span class="gh">Today 0-10</span></div>${f.bands.map((b,i)=>`<div class="gr"><span class="gl">${b}</span><input type="text" data-k="ev${i}e" aria-label="${b}: event" placeholder="Event" value="${esc(A['ev'+i+'e'])}" autocomplete="off"><input type="text" data-k="ev${i}m" aria-label="${b}: emotion" placeholder="Emotion" value="${esc(A['ev'+i+'m'])}" autocomplete="off">${opt('ev'+i+'n')}</div>`).join('')}</div>`;
+ if(f.ty==='emo')return `<div class="f grid"><div class="gr e3"><span class="gh">Emotion</span><span class="gh">Today 0-10</span><span class="gh">Earliest memory (age, a few words)</span></div>${f.list.map((e,i)=>`<div class="gr e3"><span class="gl">${e}</span>${opt('em'+i+'n')}<input type="text" data-k="em${i}m" aria-label="${e}: earliest memory" value="${esc(A['em'+i+'m'])}" autocomplete="off"></div>`).join('')}</div>`;
+ return '';
+}
+
+function progress(){
+ const all=S.flatMap(keysOf),done=all.filter(k=>has(A[k])).length;
+ $('fill').style.width=Math.round(step/(N-1)*100)+'%';
+ $('where').textContent=`Section ${step+1} of ${N} · ${done} of ${all.length} answered`;
+ $('steps').innerHTML=S.map((s,i)=>{const ks=keysOf(s),d=ks.length&&ks.some(k=>has(A[k]));return `<button type="button" data-go="${i}" class="${d?'done':''}" ${i===step?'aria-current="step"':''}>${i+1}. ${s.t}</button>`}).join('');
+ const cur=$('steps').querySelector('[aria-current]');if(cur)cur.scrollIntoView({block:'nearest',inline:'nearest'});
+}
+
+function render(){
+ const s=S[step];let body='';
+ if(s.review){
+  body=(msg?`<div class="banner${msg.startsWith('!')?' w':''}">${esc(msg.replace(/^!/,''))}</div>`:'')+
+   (!msg&&sentAt?`<div class="banner">Sent on ${esc(new Date(sentAt).toLocaleDateString())}. If you change an answer, press Send again and your practitioner gets the update.</div>`:'')+
+   S.slice(0,-1).map((x,i)=>{const ks=keysOf(x),d=ks.filter(k=>has(A[k])).length;return `<div class="sum"><div><b>${i+1}. ${x.t}</b><br><small>${d} of ${ks.length} answered</small></div><button class="link" data-go="${i}">Edit</button></div>`}).join('')+
+   `<p class="note">Blank answers are fine. Your practitioner will go over them with you.</p>`;
+ }else body=s.f.map(fieldHTML).join('');
+ $('main').innerHTML=`<div class="card"><p class="kick">Section ${step+1} of ${N}</p><h2>${s.t}</h2><p class="lead">${s.review?'Check each section, then send your answers to your practitioner.':s.lead}</p><form onsubmit="return false">${body}</form>
+ <div class="nav"><button class="btn" id="back" ${step===0?'disabled':''}>Back</button>${s.review?`<span class="row"><button class="btn" id="copy">Copy my answers</button><button class="btn pri" id="send" ${sending?'disabled':''}>${sending?'Sending…':sentAt?'Send again':'Send to practitioner'}</button></span>`:`<button class="btn pri" id="next">Next</button>`}</div>
+ ${step===0?`<p class="note">Your answers stay on this device until you press Send on the last page. They then go privately to your practitioner. Share only what you are comfortable with.</p>`:''}</div>`;
+ progress();
+}
+function go(i){step=Math.max(0,Math.min(N-1,i));msg='';save();render();window.scrollTo({top:0})}
+
+function toText(){
+ return labels().reduce((acc,[k,sec,l])=>{if(!has(A[k]))return acc;if(acc.sec!==sec){acc.t+=`\n== ${sec} ==\n`;acc.sec=sec}acc.t+=`${l}: ${A[k]}\n`;return acc},{t:'',sec:''}).t.trim();
+}
+
+async function send(){
+ if($('hp').value)return;
+ if(!has(A.name)){msg='!Please add your name in section 1 before sending.';render();return}
+ sending=true;msg='';render();
+ try{
+  const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({key:KEY,id:sid,answers:A,labels:labels()})});
+  const j=await r.json();
+  if(!j.ok)throw new Error(j.error||'failed');
+  sentAt=Date.now();msg='Sent. Thank you. Your practitioner has your answers and will be in touch before the session.';
+ }catch(e){msg='!We could not send your answers just now. Check your connection and try again. Your answers are still saved on this device.'}
+ sending=false;save();render();
+}
+
+document.addEventListener('input',e=>{const k=e.target.dataset?.k;if(!k)return;A[k]=e.target.value;save();progress()});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.v!==undefined&&b.dataset.k){const k=b.dataset.k;A[k]=A[k]===b.dataset.v?'':b.dataset.v;save();const y=window.scrollY;render();window.scrollTo(0,y);return}
+ if(b.dataset.go!==undefined){go(+b.dataset.go);return}
+ if(b.id==='next')go(step+1);
+ if(b.id==='back')go(step-1);
+ if(b.id==='send')send();
+ if(b.id==='copy')navigator.clipboard?.writeText(toText()).then(()=>{b.textContent='Copied'},()=>{b.textContent='Copy failed'});
+});
+render();
+}
+</script>
+</body>
+</html>
