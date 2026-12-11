@@ -47,6 +47,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--acc);outline:none;box
 .gr.e3{grid-template-columns:7em 5.2em minmax(0,1fr)}
 .gh{font-size:12.5px;color:var(--mute);font-weight:500}.gl{font-size:14px;font-weight:500}
 .stem{display:flex;align-items:center;gap:10px}.stem span{flex:none;font-weight:500;min-width:8.5em}
+.info{background:var(--accSoft);border-radius:12px;padding:14px 16px;margin:0 0 24px;font-size:15px}.info b{display:block;margin-bottom:6px}.info ul{margin:0;padding-left:20px}.info li{margin:3px 0}.info p{margin:0}
 .care{background:var(--warmSoft);border-left:3px solid var(--warm);border-radius:8px;padding:12px 14px;font-size:14.5px;margin:10px 0 4px}
 .note{font-size:13.5px;color:var(--mute);margin-top:18px}
 .nav{display:flex;justify-content:space-between;gap:12px;margin-top:28px;flex-wrap:wrap}
@@ -77,63 +78,53 @@ input:focus,textarea:focus,select:focus{border-color:var(--acc);outline:none;box
 const ENDPOINT='https://script.google.com/macros/s/AKfycbwlto-cUi-6-JyUWVchL3Ou4D6sDyYEUchL1Ln-anCha0-_n75Pl03p89fXusnYI9R5/exec';
 const KEY='OD1TFoDfDsRiMXObbUU1sA';
 const S=[
- {t:'About you',lead:'A few details so your practitioner knows who this is from. Everything you write saves as you go, so you can stop and come back.',f:[
+ {t:'About you',lead:'A few details so your practitioner knows who this is from. Your answers save as you go, so you can stop and come back.',f:[
   {k:'name',ty:'text',q:'Your full name'},
   {k:'contact',ty:'text',q:'Best phone or email to reach you'},
   {k:'date',ty:'date',q:'Session date, if already booked'}]},
- {t:'Health and safety',lead:'Answer yes or no. A yes does not rule you out; it means we talk it through before the session.',f:[
-  {k:'a1',ty:'yn',q:'Are you currently seeing a doctor, psychologist, psychiatrist or therapist for this issue?'},
+ {t:'Your outcome',lead:'Read the four requisites for change, then answer each question in your own words. First answers are usually the most useful.',f:[
+  {ty:'info',title:'The four requisites for change',items:['Release of Negative Emotions, Limiting Decisions, Parts Integration, Values, etc.','Create the Future, Goal Setting','Taking Purposeful Action (Includes Enforcing your Boundaries)','Focusing on What You Want (Your Evaluations Become Suggestions to the Unconscious Mind).']},
+  {k:'q1',ty:'long',q:'What does the area of life mean to you?'},
+  {k:'q2',ty:'long',q:'Why do you want to let go of the problem?'},
+  {k:'q3',ty:'long',q:'How will you know that the problem has disappeared at the end of our session(s)?'},
+  {k:'q4',ty:'long',q:'What will you see, hear, feel, say to yourself when the problem has disappeared?'}]},
+ {t:'Your history with the problem',lead:'Answer each question in your own words.',f:[
+  {k:'q5',ty:'text',q:'For how long have you had this problem?'},
+  {k:'q6',ty:'long',q:'What have you done about it?'},
+  {k:'q7',ty:'long',q:'Did the things that you previously did, work?'}]},
+ {t:'Your feelings',lead:'Answer each question in your own words.',f:[
+  {k:'q8',ty:'scale',min:1,max:10,q:'How intense are your feelings which are associated with the problem (on a scale from 1-10)?',lo:'',hi:''},
+  {k:'q9',ty:'long',q:'Can you get in touch with the emotions as we talk?'},
+  {k:'q10',ty:'long',q:'Do you ever feel positive/negative emotions?'},
+  {k:'q11',ty:'yn',q:'Have you heard that you have an Unconscious Mind?'}]},
+ {t:'The problem',lead:'Answer each question in your own words.',f:[
+  {k:'q12',ty:'long',q:'Define the problem.'},
+  {k:'q13',ty:'yn',q:'Are you at Cause for your creation of this problem?'},
+  {k:'q14',ty:'long',q:'Explain.'},
+  {k:'q15',ty:'long',q:'What will happen when you get your outcome?'},
+  {k:'q16',ty:'long',q:'What will you feel?'},
+  {k:'q17',ty:'long',q:'How will your family (business associates) react to you letting go of your problem?'}]},
+ {t:'Tasking and treatment',lead:'Answer yes or no.',f:[
+  {ty:'info',text:'I may give you some Tasking before I see you. You must do those tasks or I will not see you.'},
+  {k:'q18',ty:'yn',q:'Do you understand?'},
+  {k:'q19',ty:'yn',q:'Is that OK?'},
+  {k:'q20',ty:'yn',q:'Referral needed (currently seeing other licensed health care professional)?'},
   {k:'a2',ty:'yn',q:'Are you taking prescribed medication for mood, anxiety, sleep or a mental health condition?'},
   {k:'a3',ty:'yn',q:'Are you being treated for a serious physical illness right now?'},
   {k:'a4',ty:'yn',q:'In the past 12 months, have you had thoughts of harming yourself or someone else?',care:1},
   {k:'a5',ty:'yn',q:'Have you ever been diagnosed with psychosis, bipolar disorder or a dissociative condition?'},
   {k:'a6',ty:'yn',q:'Is there a traumatic event from the last 6 months that still feels raw?'},
   {k:'a7',ty:'yn',q:'Are you pregnant, or do you have epilepsy or a heart condition? (relevant if hypnosis is used)'}]},
- {t:'What you want',lead:'Describe where you want to be, in your own words. First answers are usually the most useful.',f:[
-  {k:'b1',ty:'long',q:'In one or two sentences, what do you want instead of the problem?',h:'Say what you want, not what you want to stop.'},
-  {k:'b2',ty:'text',q:'Which area of life is this mainly about?',h:'Health, relationships, money, career, self-worth, a habit, or something else.'},
-  {k:'b3',ty:'long',q:'What does that area of life mean to you?'},
-  {k:'b4',ty:'long',q:'Why do you want to let go of this problem now? Why else?'},
-  {k:'b5',ty:'long',q:'When the problem is gone, what will you see, hear, feel and say to yourself?'},
-  {k:'b6',ty:'long',q:'What is the one thing you will be able to do that you cannot do today?'}]},
- {t:'The problem today',lead:'How the problem shows up for you now.',f:[
-  {k:'c1',ty:'long',q:'Describe the problem as you experience it.'},
-  {k:'c2',ty:'long',q:'How do you know when it is happening? What is the first sign?'},
-  {k:'c3',ty:'long',q:'When does it happen most? When does it never happen?'},
-  {k:'c4',ty:'long',q:'How long have you had it? Was there ever a time you did not?'},
-  {k:'c5',ty:'long',q:'What have you already tried, and what happened?'},
-  {k:'c6',ty:'scale',q:'How intense is it right now?',lo:'None',hi:'Overwhelming'},
-  {k:'c7',ty:'scale',q:'How much does it affect your daily life?',lo:'Not at all',hi:'Completely'}]},
- {t:'Life events',lead:'Note the events that stand out in your life, good or bad, especially any linked to this problem. A few words each is enough. Leave a row empty if nothing comes up.',f:[
-  {ty:'events',bands:['Family story, before birth','Age 0 to 7','Age 8 to 14','Age 15 to 21','Age 22 to 30','Age 31 to 40','Age 41 to 50','Age 51 and over','Last 12 months']},
-  {k:'d1',ty:'long',q:'What happened the first time you remember having this problem? Who was there?'}]},
- {t:'Emotions',lead:'For this area of life, rate how much of each emotion you carry today, then note the earliest time you remember feeling it.',f:[
-  {ty:'emo',list:['Anger','Sadness','Fear','Hurt','Guilt','Shame','Anxiety','Other']}]},
- {t:'Beliefs',lead:'Finish each sentence with the first thing that comes to mind. Don\'t edit yourself.',f:[
-  {k:'f1',ty:'stem',q:'I can\'t'},{k:'f2',ty:'stem',q:'I\'m not … enough:'},{k:'f3',ty:'stem',q:'People like me'},
-  {k:'f4',ty:'stem',q:'If I got what I want, then'},{k:'f5',ty:'stem',q:'I\'ll never'},{k:'f6',ty:'stem',q:'I have to … or else'},
-  {k:'f7',ty:'stem',q:'Money is'},{k:'f8',ty:'stem',q:'Love and relationships are'},{k:'f9',ty:'stem',q:'My body is'},
-  {k:'f10',ty:'stem',q:'I haven\'t solved this yet because'}]},
- {t:'What the problem does for you',lead:'Problems often protect us from something. These questions help find what.',f:[
-  {k:'g1',ty:'long',q:'If this problem disappeared tomorrow, what would you lose or have to give up?'},
-  {k:'g2',ty:'long',q:'What does the problem protect you from, or let you avoid?'},
-  {k:'g3',ty:'long',q:'Who in your life would be uncomfortable if you changed?'},
-  {k:'g4',ty:'long',q:'What do you need to do that you don\'t want to do?'},
-  {k:'g5',ty:'long',q:'Is there anything about this problem you haven\'t told anyone?',h:'You can write "will discuss in session".'},
-  {k:'g6',ty:'long',q:'Who in your family had a similar problem, or the opposite?'}]},
- {t:'Values and commitment',lead:'What matters most to you, and what you are ready to do.',f:[
-  {k:'h1',ty:'long',q:'List the 5 to 8 things most important to you in this area of life, most important first.'},
-  {k:'h2',ty:'long',q:'What are you willing to do, change or give up to make this problem disappear?'},
-  {k:'h3',ty:'long',q:'Is there anything you are not willing to do?'},
-  {k:'h4',ty:'yn',q:'Will you complete the tasks assigned before and after the session?'},
-  {k:'h5',ty:'long',q:'Anything else you want your practitioner to know before you meet?'}]},
+ {t:'Alternative therapy',lead:'Please answer, and read the note below.',f:[
+  {k:'q21',ty:'yn',q:'Do you understand that this is alternative therapy?'},
+  {ty:'info',text:'That means that I am a legal Complementary Healthcare Provider, and not a licensed Medical Doctor, Psychologist, Psychiatrist, Masters in Family and Child Counseling, or a Masters in Social Work. The self-regulated holistic treatments and client-centered disciplines that I am trained in, and in which I have experience doing include, consulting and coaching, Mental and Emotional Release®, Neuro Linguistic Programming (NLP) and Hypnosis.'}]},
  {t:'Review and send',review:1}
 ];
-
-const N=S.length,EMO=S[5].f[0].list,BANDS=S[4].f[0].bands;
+const fOf=t=>S.flatMap(s=>s.f||[]).find(f=>f.ty===t);
+const N=S.length,EMO=(fOf('emo')||{}).list||[],BANDS=(fOf('events')||{}).bands||[];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
-const keysOf=sec=>(sec.f||[]).flatMap(f=>f.ty==='events'?BANDS.map((_,i)=>'ev'+i+'e'):f.ty==='emo'?EMO.map((_,i)=>'em'+i+'n'):[f.k]);
+const keysOf=sec=>(sec.f||[]).flatMap(f=>f.ty==='info'?[]:f.ty==='events'?BANDS.map((_,i)=>'ev'+i+'e'):f.ty==='emo'?EMO.map((_,i)=>'em'+i+'n'):[f.k]);
 const has=v=>v!==undefined&&v!==null&&String(v).trim()!=='';
 const LS='bts-public-v1';
 let A={},step=0,sentAt=null,sid=null,sending=false,msg='';
@@ -145,6 +136,7 @@ const save=()=>{try{localStorage.setItem(LS,JSON.stringify({A,step,sentAt,sid}))
 function labels(){
  const out=[];
  S.slice(0,-1).forEach(s=>s.f.forEach(f=>{
+  if(f.ty==='info')return;
   if(f.ty==='events')BANDS.forEach((b,i)=>{out.push(['ev'+i+'e',s.t,b+': event'],['ev'+i+'m',s.t,b+': emotion'],['ev'+i+'n',s.t,b+': intensity 0-10'])});
   else if(f.ty==='emo')EMO.forEach((e,i)=>{out.push(['em'+i+'n',s.t,e+': today 0-10'],['em'+i+'m',s.t,e+': earliest memory'])});
   else out.push([f.k,s.t,f.ty==='stem'?f.q+' …':f.q]);
@@ -154,12 +146,13 @@ function labels(){
 
 function fieldHTML(f){
  const v=A[f.k];
+ if(f.ty==='info')return `<div class="info">${f.title?`<b>${f.title}</b>`:''}${f.items?`<ul>${f.items.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${f.text?`<p>${f.text}</p>`:''}</div>`;
  if(f.ty==='text')return `<div class="f"><label class="q" for="i_${f.k}">${f.q}</label>${f.h?`<span class="hint">${f.h}</span>`:''}<input type="text" id="i_${f.k}" data-k="${f.k}" value="${esc(v)}" autocomplete="off"></div>`;
  if(f.ty==='date')return `<div class="f"><label class="q" for="i_${f.k}">${f.q}</label><input type="date" id="i_${f.k}" data-k="${f.k}" value="${esc(v)}"></div>`;
  if(f.ty==='long')return `<div class="f"><label class="q" for="i_${f.k}">${f.q}</label>${f.h?`<span class="hint">${f.h}</span>`:''}<textarea id="i_${f.k}" data-k="${f.k}">${esc(v)}</textarea></div>`;
  if(f.ty==='stem')return `<div class="f stem"><span id="l_${f.k}">${f.q}</span><input type="text" data-k="${f.k}" aria-labelledby="l_${f.k}" value="${esc(v)}" autocomplete="off"></div>`;
  if(f.ty==='yn')return `<div class="yn"><span class="q" id="l_${f.k}">${f.q}</span><div class="seg" role="group" aria-labelledby="l_${f.k}">${['Yes','No'].map(o=>`<button type="button" data-k="${f.k}" data-v="${o}" aria-pressed="${v===o}">${o}</button>`).join('')}</div></div>`+(f.care&&v==='Yes'?`<div class="care">If you are thinking about harming yourself right now, please call or text <b>988</b> (Suicide and Crisis Lifeline, US) or your local emergency number. You can still finish this form, and your practitioner will talk with you before the session.</div>`:'');
- if(f.ty==='scale')return `<div class="f"><span class="q" id="l_${f.k}">${f.q}</span><div class="scale" role="group" aria-labelledby="l_${f.k}">${[...Array(11).keys()].map(n=>`<button type="button" data-k="${f.k}" data-v="${n}" aria-pressed="${String(v)===String(n)}">${n}</button>`).join('')}</div><div class="ends"><span>0 ${f.lo}</span><span>10 ${f.hi}</span></div></div>`;
+ if(f.ty==='scale')return `<div class="f"><span class="q" id="l_${f.k}">${f.q}</span><div class="scale" style="grid-template-columns:repeat(${(f.max??10)-(f.min??0)+1},minmax(0,1fr))" role="group" aria-labelledby="l_${f.k}">${[...Array((f.max??10)-(f.min??0)+1).keys()].map(i=>i+(f.min??0)).map(n=>`<button type="button" data-k="${f.k}" data-v="${n}" aria-pressed="${String(v)===String(n)}">${n}</button>`).join('')}</div>${f.lo||f.hi?`<div class="ends"><span>${f.min??0} ${f.lo}</span><span>${f.max??10} ${f.hi}</span></div>`:''}</div>`;
  const opt=k=>`<select data-k="${k}" aria-label="Intensity 0 to 10"><option value="">–</option>${[...Array(11).keys()].map(n=>`<option${String(A[k])===String(n)?' selected':''}>${n}</option>`).join('')}</select>`;
  if(f.ty==='events')return `<div class="f grid"><div class="gr"><span class="gh">When</span><span class="gh">Event</span><span class="gh">Main emotion</span><span class="gh">Today 0-10</span></div>${f.bands.map((b,i)=>`<div class="gr"><span class="gl">${b}</span><input type="text" data-k="ev${i}e" aria-label="${b}: event" placeholder="Event" value="${esc(A['ev'+i+'e'])}" autocomplete="off"><input type="text" data-k="ev${i}m" aria-label="${b}: emotion" placeholder="Emotion" value="${esc(A['ev'+i+'m'])}" autocomplete="off">${opt('ev'+i+'n')}</div>`).join('')}</div>`;
  if(f.ty==='emo')return `<div class="f grid"><div class="gr e3"><span class="gh">Emotion</span><span class="gh">Today 0-10</span><span class="gh">Earliest memory (age, a few words)</span></div>${f.list.map((e,i)=>`<div class="gr e3"><span class="gl">${e}</span>${opt('em'+i+'n')}<input type="text" data-k="em${i}m" aria-label="${e}: earliest memory" value="${esc(A['em'+i+'m'])}" autocomplete="off"></div>`).join('')}</div>`;
