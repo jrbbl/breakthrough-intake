@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Before your session</title>
+<title>Before the Session</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -27,6 +27,7 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}
 .steps button[aria-current=step]{background:var(--acc);border-color:var(--acc);color:var(--paper);font-weight:600}
 main{max-width:760px;margin:0 auto;padding:28px max(4vw,16px) 64px}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,4vw,36px)}
+.card h2{margin-bottom:22px}
 .kick{font-size:13px;color:var(--acc);font-weight:600;margin:0 0 6px}
 .lead{color:var(--mute);margin:10px 0 26px;max-width:62ch}
 .f{margin:0 0 24px}.q{display:block;font-weight:500;margin-bottom:8px}
@@ -66,7 +67,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--acc);outline:none;box
 </head>
 <body>
 <header class="top"><div class="topin">
-  <span class="brand">Before your session</span>
+  <span class="brand">Before the Session</span>
   <div class="bar"><div class="fill" id="fill"></div></div>
   <div class="meta"><span id="where">Section 1 of 10</span><span id="saved">Saved on this device</span></div>
   <nav class="steps" id="steps" aria-label="Sections"></nav>
@@ -78,45 +79,28 @@ input:focus,textarea:focus,select:focus{border-color:var(--acc);outline:none;box
 const ENDPOINT='https://script.google.com/macros/s/AKfycbwlto-cUi-6-JyUWVchL3Ou4D6sDyYEUchL1Ln-anCha0-_n75Pl03p89fXusnYI9R5/exec';
 const KEY='OD1TFoDfDsRiMXObbUU1sA';
 const S=[
- {t:'About you',lead:'A few details so your practitioner knows who this is from. Your answers save as you go, so you can stop and come back.',f:[
+ {t:'About you',f:[
   {k:'name',ty:'text',q:'Your full name'},
-  {k:'contact',ty:'text',q:'Best phone or email to reach you'},
-  {k:'date',ty:'date',q:'Session date, if already booked'}]},
- {t:'Your outcome',lead:'Read the four requisites for change, then answer each question in your own words. First answers are usually the most useful.',f:[
-  {ty:'info',title:'The four requisites for change',items:['Release of Negative Emotions, Limiting Decisions, Parts Integration, Values, etc.','Create the Future, Goal Setting','Taking Purposeful Action (Includes Enforcing your Boundaries)','Focusing on What You Want (Your Evaluations Become Suggestions to the Unconscious Mind).']},
-  {k:'q1',ty:'long',q:'What does the area of life mean to you?'},
-  {k:'q2',ty:'long',q:'Why do you want to let go of the problem?'},
-  {k:'q3',ty:'long',q:'How will you know that the problem has disappeared at the end of our session(s)?'},
-  {k:'q4',ty:'long',q:'What will you see, hear, feel, say to yourself when the problem has disappeared?'}]},
- {t:'Your history with the problem',lead:'Answer each question in your own words.',f:[
-  {k:'q5',ty:'text',q:'For how long have you had this problem?'},
-  {k:'q6',ty:'long',q:'What have you done about it?'},
-  {k:'q7',ty:'long',q:'Did the things that you previously did, work?'}]},
- {t:'Your feelings',lead:'Answer each question in your own words.',f:[
-  {k:'q8',ty:'scale',min:1,max:10,q:'How intense are your feelings which are associated with the problem (on a scale from 1-10)?',lo:'',hi:''},
-  {k:'q9',ty:'long',q:'Can you get in touch with the emotions as we talk?'},
-  {k:'q10',ty:'long',q:'Do you ever feel positive/negative emotions?'},
-  {k:'q11',ty:'yn',q:'Have you heard that you have an Unconscious Mind?'}]},
- {t:'The problem',lead:'Answer each question in your own words.',f:[
-  {k:'q12',ty:'long',q:'Define the problem.'},
-  {k:'q13',ty:'yn',q:'Are you at Cause for your creation of this problem?'},
-  {k:'q14',ty:'long',q:'Explain.'},
-  {k:'q15',ty:'long',q:'What will happen when you get your outcome?'},
-  {k:'q16',ty:'long',q:'What will you feel?'},
-  {k:'q17',ty:'long',q:'How will your family (business associates) react to you letting go of your problem?'}]},
- {t:'Tasking and treatment',lead:'Answer yes or no.',f:[
-  {ty:'info',text:'I may give you some Tasking before I see you. You must do those tasks or I will not see you.'},
-  {k:'q18',ty:'yn',q:'Do you understand?'},
-  {k:'q19',ty:'yn',q:'Is that OK?'},
-  {k:'q20',ty:'yn',q:'Referral needed (currently seeing other licensed health care professional)?'},
-  {k:'a2',ty:'yn',q:'Are you taking prescribed medication for mood, anxiety, sleep or a mental health condition?'},
-  {k:'a3',ty:'yn',q:'Are you being treated for a serious physical illness right now?'},
-  {k:'a4',ty:'yn',q:'In the past 12 months, have you had thoughts of harming yourself or someone else?',care:1},
-  {k:'a5',ty:'yn',q:'Have you ever been diagnosed with psychosis, bipolar disorder or a dissociative condition?'},
-  {k:'a6',ty:'yn',q:'Is there a traumatic event from the last 6 months that still feels raw?'},
-  {k:'a7',ty:'yn',q:'Are you pregnant, or do you have epilepsy or a heart condition? (relevant if hypnosis is used)'}]},
- {t:'Alternative therapy',lead:'Please answer, and read the note below.',f:[
-  {k:'q21',ty:'yn',q:'Do you understand that this is alternative therapy?'},
+  {k:'contact',ty:'text',q:'Best phone or email to reach you'}]},
+ {t:'Questions 1–4',f:[
+  {ty:'info',text:'Explain the Four Requisites.'},
+  {k:'p2',ty:'long',q:'What does the area of life mean to you?'},
+  {k:'p3',ty:'long',q:'Why do you want to let go of the problem?'},
+  {k:'p4',ty:'long',q:'How will you know that the problem has disappeared at the end of our session(s)? What will you see, hear, feel, say to yourself when the problem has disappeared?'}]},
+ {t:'Questions 5–8',f:[
+  {k:'p5',ty:'long',q:'For how long have you had this problem? What have you done about it? Did the things that you previously did, work? (If being seen by a licensed practitioner i.e. MD, Psychologist, or Psychiatrist then ask for referral.)'},
+  {k:'p6',ty:'scale',min:1,max:10,q:'How intense are your feelings which are associated with the problem (on a scale from 1-10)?'},
+  {k:'p7',ty:'long',q:'Can you get in touch with the emotions as we talk?'},
+  {k:'p8',ty:'long',q:'Do you ever feel positive/negative emotions?'}]},
+ {t:'Questions 9–12',f:[
+  {k:'p9',ty:'yn',q:'Have you heard that you have an Unconscious Mind?'},
+  {k:'p10',ty:'long',q:'Define the problem.'},
+  {k:'p11',ty:'long',q:'Are you at Cause for your creation of this problem? (explain)'},
+  {k:'p12',ty:'long',q:'What will happen when you get your outcome? What will you feel? How will your family (business associates) react to you letting go of your problem?'}]},
+ {t:'Questions 13–15',f:[
+  {k:'p13',ty:'long',q:'I may give you some Tasking before I see you. You must do those tasks or I will not see you. Do you understand? Is that OK?'},
+  {k:'p14',ty:'yn',q:'Referral needed (currently seeing other licensed health care professional)?'},
+  {k:'p15',ty:'yn',q:'Do you understand that this is alternative therapy?'},
   {ty:'info',text:'That means that I am a legal Complementary Healthcare Provider, and not a licensed Medical Doctor, Psychologist, Psychiatrist, Masters in Family and Child Counseling, or a Masters in Social Work. The self-regulated holistic treatments and client-centered disciplines that I am trained in, and in which I have experience doing include, consulting and coaching, Mental and Emotional Release®, Neuro Linguistic Programming (NLP) and Hypnosis.'}]},
  {t:'Review and send',review:1}
 ];
@@ -175,7 +159,7 @@ function render(){
    S.slice(0,-1).map((x,i)=>{const ks=keysOf(x),d=ks.filter(k=>has(A[k])).length;return `<div class="sum"><div><b>${i+1}. ${x.t}</b><br><small>${d} of ${ks.length} answered</small></div><button class="link" data-go="${i}">Edit</button></div>`}).join('')+
    `<p class="note">Blank answers are fine. Your practitioner will go over them with you.</p>`;
  }else body=s.f.map(fieldHTML).join('');
- $('main').innerHTML=`<div class="card"><p class="kick">Section ${step+1} of ${N}</p><h2>${s.t}</h2><p class="lead">${s.review?'Check each section, then send your answers to your practitioner.':s.lead}</p><form onsubmit="return false">${body}</form>
+ $('main').innerHTML=`<div class="card"><p class="kick">Section ${step+1} of ${N}</p><h2>${s.t}</h2>${s.review?'<p class="lead">Check each section, then send your answers to your practitioner.</p>':s.lead?`<p class="lead">${s.lead}</p>`:''}<form onsubmit="return false">${body}</form>
  <div class="nav"><button class="btn" id="back" ${step===0?'disabled':''}>Back</button>${s.review?`<span class="row"><button class="btn" id="copy">Copy my answers</button><button class="btn pri" id="send" ${sending?'disabled':''}>${sending?'Sending…':sentAt?'Send again':'Send to practitioner'}</button></span>`:`<button class="btn pri" id="next">Next</button>`}</div>
  ${step===0?`<p class="note">Your answers stay on this device until you press Send on the last page. They then go privately to your practitioner. Share only what you are comfortable with.</p>`:''}</div>`;
  progress();
