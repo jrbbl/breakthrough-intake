@@ -3,7 +3,7 @@
 // Deploy: a standalone Apps Script project, Deploy > New deployment > Web app,
 // Execute as: Me, Who has access: Anyone.
 
-const REPORT_TO = 'alex@klarolaw.com';
+const REPORT_TO = 'alex@klarolaw.com,jr@onpeakenergy.com';
 const SITE_KEY = 'OD1TFoDfDsRiMXObbUU1sA';
 const SHEET_ID = '1LCQ20ScYq6Ufq75W8lvoRXayotsCtB-dppfsO9X7bAk';
 const SHEET_NAME = 'Responses';
@@ -94,33 +94,49 @@ function clean_(v) {
 
 function sendReport_(a, labels, yes, updated, sheetUrl) {
   const e = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const name = String(a.name || 'Client');
   const has = v => v !== undefined && v !== null && String(v).trim() !== '';
-  let html = '<div style="font-family:Arial,sans-serif;font-size:14px;color:#13211e;max-width:720px">';
-  html += '<h2 style="margin:0 0 4px">Intake: ' + e(name) + (updated ? ' (updated)' : '') + '</h2>';
-  html += '<p style="color:#5a6b66;margin:0 0 16px">' + [a.contact, a.date ? 'Session ' + a.date : ''].filter(has).map(e).join(' · ') + '</p>';
-  if (yes) {
-    const qs = labels.filter(l => SAFETY.indexOf(l[0]) >= 0 && a[l[0]] === 'Yes').map(l => '<li>' + e(l[2]) + '</li>').join('');
-    html += '<div style="background:#fbeae3;border-left:4px solid #b3431d;padding:10px 14px;margin:0 0 16px"><b>' + yes + ' yes in the safety screen.</b> Discuss before confirming the session; refer out where needed.<ul style="margin:6px 0 0 18px;padding:0">' + qs + '</ul></div>';
-  }
-  let sec = '';
-  let table = null;
-  const flush = () => { if (table) { html += table + '</table>'; table = null; } };
-  labels.forEach(([k, s, l]) => {
-    if (s !== sec) { flush(); sec = s; html += '<h3 style="margin:22px 0 6px;border-bottom:1px solid #dbe4e1;padding-bottom:4px">' + e(s) + '</h3>'; }
-    if (!has(a[k])) return;
-    if (/^e[vm]\d/.test(k)) {
-      if (!table) table = '<table style="border-collapse:collapse;width:100%">';
-      table += '<tr><td style="padding:3px 8px 3px 0;color:#5a6b66;width:45%">' + e(l) + '</td><td style="padding:3px 0">' + e(a[k]) + '</td></tr>';
-    } else {
-      flush();
-      html += '<p style="margin:8px 0 2px;color:#5a6b66">' + e(l) + '</p><p style="margin:0 0 8px;white-space:pre-wrap">' + e(a[k]) + '</p>';
-    }
+  const name = String(a.name || 'Client');
+  const tz = Session.getScriptTimeZone();
+  const now = new Date();
+  const when = Utilities.formatDate(now, tz, 'MMMM d, yyyy h:mm a');
+  const qs = labels.filter(l => l[0] !== 'name' && l[0] !== 'contact');
+
+  // PDF: every question in order, blank ones marked
+  let doc = '<html><head><meta charset="utf-8"><style>' +
+    'body{font-family:Arial,Helvetica,sans-serif;color:#13211e;font-size:11pt;line-height:1.45;margin:36px 44px}' +
+    'h1{font-family:Georgia,serif;font-size:22pt;margin:0 0 4px;color:#0e6b5b}' +
+    '.sub{color:#5a6b66;font-size:10pt;margin:0 0 18px}' +
+    '.who{border-top:2px solid #0e6b5b;border-bottom:1px solid #dbe4e1;padding:10px 0;margin:0 0 18px}' +
+    '.who td{padding:2px 18px 2px 0;font-size:10.5pt}.who .k{color:#5a6b66}' +
+    '.q{margin:0 0 14px;page-break-inside:avoid}' +
+    '.n{color:#0e6b5b;font-weight:bold}.qt{font-weight:bold;margin:0 0 4px}' +
+    '.a{margin:0;padding:8px 10px;background:#f4f7f6;border-left:3px solid #0e6b5b;white-space:pre-wrap}' +
+    '.blank{color:#8a9a95;font-style:italic;background:#fafafa;border-left-color:#dbe4e1}' +
+    '.foot{margin-top:24px;color:#8a9a95;font-size:9pt}' +
+    '</style></head><body>';
+  doc += '<h1>Before the Session</h1><p class="sub">Client intake' + (updated ? ' (updated)' : '') + '</p>';
+  doc += '<table class="who"><tr><td class="k">Client</td><td><b>' + e(name) + '</b></td></tr>' +
+    '<tr><td class="k">Contact</td><td>' + (has(a.contact) ? e(a.contact) : '–') + '</td></tr>' +
+    '<tr><td class="k">Submitted</td><td>' + e(when) + '</td></tr></table>';
+  doc += '<div class="q"><p class="qt"><span class="n">1.</span> Explain the Four Requisites.</p><p class="a blank">Shown to the client; no answer field</p></div>';
+  let n = 1;
+  qs.forEach(([k, s, l]) => {
+    n = /^p\d+$/.test(k) ? Number(k.slice(1)) : n + 1;
+    doc += '<div class="q"><p class="qt"><span class="n">' + n + '.</span> ' + e(l) + '</p>' +
+      (has(a[k]) ? '<p class="a">' + e(a[k]) + '</p>' : '<p class="a blank">No answer</p>') + '</div>';
   });
-  flush();
-  html += '<p style="color:#5a6b66;margin-top:24px">Blank questions are left out. All answers are also in the <a href="' + sheetUrl + '">responses sheet</a>.</p></div>';
-  const subject = 'Intake' + (updated ? ' updated' : '') + ': ' + name + (a.date ? ' (session ' + a.date + ')' : '') + (yes ? ' [' + yes + ' safety yes]' : '');
-  MailApp.sendEmail({ to: REPORT_TO, subject: subject, htmlBody: html, name: 'Breakthrough Intake' });
+  doc += '<p class="foot">Confidential. Prepared from the client\'s own answers on the intake form.</p></body></html>';
+  const fname = 'Intake - ' + name.replace(/[^A-Za-z0-9 ._-]/g, '').trim() + ' - ' + Utilities.formatDate(now, tz, 'yyyy-MM-dd') + '.pdf';
+  const pdf = Utilities.newBlob(doc, 'text/html', 'intake.html').getAs(MimeType.PDF).setName(fname);
+
+  // Email body: short summary, the full answers are in the PDF
+  const answered = qs.filter(l => has(a[l[0]])).length;
+  let html = '<div style="font-family:Arial,sans-serif;font-size:14px;color:#13211e;max-width:640px">';
+  html += '<p><b>' + e(name) + '</b> ' + (updated ? 'updated their' : 'completed the') + ' Before the Session intake.</p>';
+  html += '<p style="color:#5a6b66">' + [has(a.contact) ? e(a.contact) : '', answered + ' of ' + qs.length + ' questions answered', e(when)].filter(String).join(' · ') + '</p>';
+  html += '<p>The full answers are in the attached PDF. They are also in the <a href="' + sheetUrl + '">responses sheet</a>.</p></div>';
+  const subject = 'Intake' + (updated ? ' updated' : '') + ': ' + name;
+  MailApp.sendEmail({ to: REPORT_TO, subject: subject, htmlBody: html, name: 'Breakthrough Intake', attachments: [pdf] });
 }
 
 function json_(o) {
