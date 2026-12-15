@@ -48,7 +48,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--acc);outline:none;box
 .gr.e3{grid-template-columns:7em 5.2em minmax(0,1fr)}
 .gh{font-size:12.5px;color:var(--mute);font-weight:500}.gl{font-size:14px;font-weight:500}
 .stem{display:flex;align-items:center;gap:10px}.stem span{flex:none;font-weight:500;min-width:8.5em}
-.info{background:var(--accSoft);border-radius:12px;padding:14px 16px;margin:0 0 24px;font-size:15px}.info b{display:block;margin-bottom:6px}.info ul{margin:0;padding-left:20px}.info li{margin:3px 0}.info p{margin:0}
+.info{background:var(--accSoft);border-radius:12px;padding:14px 16px;margin:0 0 24px;font-size:15px}.info b{display:block;margin-bottom:6px}.info ul{margin:0;padding-left:20px}.info li{margin:3px 0}.info p{margin:0}.info ul{margin:6px 0 0}.info .after{margin-top:10px}
 .care{background:var(--warmSoft);border-left:3px solid var(--warm);border-radius:8px;padding:12px 14px;font-size:14.5px;margin:10px 0 4px}
 .note{font-size:13.5px;color:var(--mute);margin-top:18px}
 .nav{display:flex;justify-content:space-between;gap:12px;margin-top:28px;flex-wrap:wrap}
@@ -80,24 +80,28 @@ const ENDPOINT='https://script.google.com/macros/s/AKfycbwlto-cUi-6-JyUWVchL3Ou4
 const KEY='OD1TFoDfDsRiMXObbUU1sA';
 const S=[
  {t:'About you',f:[
+  {ty:'info',text:'So your practitioner knows who these answers are from. Your answers save on this device as you go, so you can stop and come back later.'},
   {k:'name',ty:'text',q:'Your full name'},
   {k:'contact',ty:'text',q:'Best phone or email to reach you'}]},
  {t:'Questions 1–4',f:[
-  {ty:'info',text:'Explain the Four Requisites.'},
+  {ty:'info',title:'Explain the Four Requisites.',text:'Lasting change rests on four things:',items:['Release: letting go of negative emotions and limiting decisions from the past.','Create the future: deciding what you want and setting goals.','Purposeful action: doing what moves you toward it, including enforcing your boundaries.','Focus on what you want: what you focus on becomes a suggestion to your unconscious mind.'],after:'In the questions below, "the area of life" means the part of your life where the problem shows up, such as health, relationships, money or work.'},
   {k:'p2',ty:'long',q:'What does the area of life mean to you?'},
   {k:'p3',ty:'long',q:'Why do you want to let go of the problem?'},
   {k:'p4',ty:'long',q:'How will you know that the problem has disappeared at the end of our session(s)? What will you see, hear, feel, say to yourself when the problem has disappeared?'}]},
  {t:'Questions 5–8',f:[
+  {ty:'info',text:'These questions look at your history with the problem and how strongly you feel it. There are no right or wrong answers.'},
   {k:'p5',ty:'long',q:'For how long have you had this problem? What have you done about it? Did the things that you previously did, work? (If being seen by a licensed practitioner i.e. MD, Psychologist, or Psychiatrist then ask for referral.)'},
   {k:'p6',ty:'scale',min:1,max:10,q:'How intense are your feelings which are associated with the problem (on a scale from 1-10)?'},
   {k:'p7',ty:'long',q:'Can you get in touch with the emotions as we talk?'},
   {k:'p8',ty:'long',q:'Do you ever feel positive/negative emotions?'}]},
  {t:'Questions 9–12',f:[
+  {ty:'info',text:'Some of these questions may feel unusual. That is intentional: answer with the first thing that comes to mind instead of thinking it through. "At cause" means seeing yourself as the one who creates your results, rather than someone things happen to.'},
   {k:'p9',ty:'yn',q:'Have you heard that you have an Unconscious Mind?'},
   {k:'p10',ty:'long',q:'Define the problem.'},
   {k:'p11',ty:'long',q:'Are you at Cause for your creation of this problem? (explain)'},
   {k:'p12',ty:'long',q:'What will happen when you get your outcome? What will you feel? How will your family (business associates) react to you letting go of your problem?'}]},
  {t:'Questions 13–15',f:[
+  {ty:'info',text:'A few agreements before the session: tasks you may be given beforehand, whether you are seeing another licensed professional, and the nature of this work.'},
   {k:'p13',ty:'long',q:'I may give you some Tasking before I see you. You must do those tasks or I will not see you. Do you understand? Is that OK?'},
   {k:'p14',ty:'yn',q:'Referral needed (currently seeing other licensed health care professional)?'},
   {k:'p15',ty:'yn',q:'Do you understand that this is alternative therapy?'},
@@ -130,7 +134,7 @@ function labels(){
 
 function fieldHTML(f){
  const v=A[f.k];
- if(f.ty==='info')return `<div class="info">${f.title?`<b>${f.title}</b>`:''}${f.items?`<ul>${f.items.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${f.text?`<p>${f.text}</p>`:''}</div>`;
+ if(f.ty==='info')return `<div class="info">${f.title?`<b>${f.title}</b>`:''}${f.text?`<p>${f.text}</p>`:''}${f.items?`<ul>${f.items.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${f.after?`<p class="after">${f.after}</p>`:''}</div>`;
  if(f.ty==='text')return `<div class="f"><label class="q" for="i_${f.k}">${f.q}</label>${f.h?`<span class="hint">${f.h}</span>`:''}<input type="text" id="i_${f.k}" data-k="${f.k}" value="${esc(v)}" autocomplete="off"></div>`;
  if(f.ty==='date')return `<div class="f"><label class="q" for="i_${f.k}">${f.q}</label><input type="date" id="i_${f.k}" data-k="${f.k}" value="${esc(v)}"></div>`;
  if(f.ty==='long')return `<div class="f"><label class="q" for="i_${f.k}">${f.q}</label>${f.h?`<span class="hint">${f.h}</span>`:''}<textarea id="i_${f.k}" data-k="${f.k}">${esc(v)}</textarea></div>`;
